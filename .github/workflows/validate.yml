@@ -52,7 +52,10 @@ jobs:
         with:
           coverage: none
           extensions: mbstring
-          php-version: 8.3
+          php-version: ${{ matrix.php-version }}
+
+      - if: ${{ matrix.php-version < '8.1' }}
+        run: composer remove --dev --no-update react/async react/http
 
       - uses: ramsey/composer-install@v3
         with:

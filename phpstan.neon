@@ -11,10 +11,10 @@ parameters:
   - tests
   excludePaths:
   # Native PHP enums, do not work with PHP 7.4
-  - examples/custom-types/expected/Operations/MyNativeEnumQuery.php
-  - examples/custom-types/expected/Operations/MyNativeEnumQuery/MyNativeEnumQuery.php
-  - examples/custom-types/expected/TypeConverters/NativeEnumConverter.php
-  - examples/custom-types/expected/Types/NativeEnum.php
+  - examples/custom-types/expected/Operations/MyNativeEnumQuery.php (?)
+  - examples/custom-types/expected/Operations/MyNativeEnumQuery/MyNativeEnumQuery.php (?)
+  - examples/custom-types/expected/TypeConverters/NativeEnumConverter.php (?)
+  - examples/custom-types/expected/Types/NativeEnum.php (?)
   - src/Convert/NativeEnumConverter.php
   - src/Type/NativeEnumTypeConfig.php
   tmpDir: .build/phpstan
@@ -52,6 +52,8 @@ parameters:
   - "#Strict comparison using !== between .+ and 'Special default…' will always evaluate to true#"
   # TODO use name() when requiring graphql-php 15
   - '#Access to an undefined property GraphQL\\Type\\Definition\\NamedType.*::\$name.#'
+  # CI removes react/async and react/http below PHP 8.1
+  - '#(unknown class|invalid type) React\\|React\\\S+ not found\.#'
   # Install https://plugins.jetbrains.com/plugin/7677-awesome-console to make those links clickable
   editorUrl: '%%relFile%%:%%line%%'
   editorUrlTitle: '%%relFile%%:%%line%%'

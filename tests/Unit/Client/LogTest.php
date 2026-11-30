@@ -45,7 +45,7 @@ final class LogTest extends TestCase
         $log->request(/** @lang GraphQL */ self::QUERY, (object) self::VARIABLES);
         $log->request(/** @lang GraphQL */ self::QUERY, null);
 
-        $decoded = iterator_to_array($log->requests());
+        $decoded = [...$log->requests()];
         self::assertSame([
             [
                 'query' => self::QUERY,
@@ -65,7 +65,7 @@ final class LogTest extends TestCase
         $log = new Log(self::FILENAME);
 
         self::assertFileExists(self::FILENAME);
-        self::assertCount(0, iterator_to_array($log->requests()));
+        self::assertCount(0, [...$log->requests()]);
     }
 
     public function testClear(): void
