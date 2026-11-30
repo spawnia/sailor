@@ -5,6 +5,7 @@ namespace Spawnia\Sailor\Codegen;
 use Nette\Utils\FileSystem;
 use Spawnia\Sailor\EndpointConfig;
 
+/** @internal */
 class Writer
 {
     protected EndpointConfig $endpointConfig;

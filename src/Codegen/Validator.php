@@ -10,6 +10,7 @@ use GraphQL\Language\AST\OperationDefinitionNode;
 use GraphQL\Type\Schema;
 use GraphQL\Validator\DocumentValidator;
 
+/** @internal */
 class Validator
 {
     /** @param  array<string, \GraphQL\Language\AST\DocumentNode>  $parsed */

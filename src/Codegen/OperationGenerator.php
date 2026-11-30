@@ -32,7 +32,11 @@ use Spawnia\Sailor\Type\OutputTypeConfig;
 use Spawnia\Sailor\Type\TypeConfig;
 use Symfony\Component\VarExporter\VarExporter;
 
-/** @phpstan-import-type PolymorphicMapping from PolymorphicConverter */
+/**
+ * @phpstan-import-type PolymorphicMapping from PolymorphicConverter
+ *
+ * @internal
+ */
 class OperationGenerator implements ClassGenerator
 {
     protected Schema $schema;

@@ -4,6 +4,7 @@ namespace Spawnia\Sailor\Codegen;
 
 use Nette\PhpGenerator\ClassType;
 
+/** @internal */
 interface ClassGenerator
 {
     /** @return iterable<ClassType> */

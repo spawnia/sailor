@@ -2,6 +2,7 @@
 
 namespace Spawnia\Sailor\Codegen;
 
+/** @internal */
 final class FieldTypeMapper
 {
     public const SUFFIX = 'TypeMapper';

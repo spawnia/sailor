@@ -13,6 +13,7 @@ use Nette\PhpGenerator\PhpNamespace;
 use Nette\PhpGenerator\PsrPrinter;
 use Spawnia\Sailor\EndpointConfig;
 
+/** @internal */
 class Generator
 {
     protected EndpointConfig $endpointConfig;

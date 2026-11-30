@@ -4,6 +4,7 @@ namespace Spawnia\Sailor\Codegen;
 
 use Nette\PhpGenerator\Helpers;
 
+/** @internal */
 class Escaper
 {
     public static function escapeClassName(string $name): string

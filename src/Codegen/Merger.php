@@ -5,6 +5,7 @@ namespace Spawnia\Sailor\Codegen;
 use GraphQL\Language\AST\DocumentNode;
 use GraphQL\Language\AST\NodeList;
 
+/** @internal */
 class Merger
 {
     /** @param array<string, DocumentNode> $documents */

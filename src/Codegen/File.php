@@ -2,7 +2,11 @@
 
 namespace Spawnia\Sailor\Codegen;
 
-/** A generated file that should be written to a target. */
+/**
+ * A generated file that should be written to a target.
+ *
+ * @internal
+ */
 class File
 {
     public string $content;

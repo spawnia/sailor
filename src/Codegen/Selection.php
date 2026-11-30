@@ -4,7 +4,11 @@ namespace Spawnia\Sailor\Codegen;
 
 use GraphQL\Type\Definition\ObjectType;
 
-/** The merged fields at one response path, per concrete object type. */
+/**
+ * The merged fields at one response path, per concrete object type.
+ *
+ * @internal
+ */
 class Selection
 {
     /** @var array<string, ObjectType> */

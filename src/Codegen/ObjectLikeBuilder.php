@@ -11,7 +11,11 @@ use Nette\PhpGenerator\PhpNamespace;
 use Spawnia\Sailor\Convert\OmittableConverter;
 use Spawnia\Sailor\ObjectLike;
 
-/** @phpstan-type PropertyArgs array{string, Type, string, string, mixed, bool} */
+/**
+ * @phpstan-type PropertyArgs array{string, Type, string, string, mixed, bool}
+ *
+ * @internal
+ */
 class ObjectLikeBuilder
 {
     private bool $isInputType;

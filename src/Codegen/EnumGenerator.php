@@ -7,6 +7,7 @@ use Nette\PhpGenerator\ClassType;
 use Nette\PhpGenerator\PhpNamespace;
 use Spawnia\Sailor\EndpointConfig;
 
+/** @internal */
 class EnumGenerator implements ClassGenerator
 {
     private EndpointConfig $endpointConfig;
