@@ -71,7 +71,7 @@ class FieldCollector
                 $this->collectField($selection, $node, $scope, $nodeConditions);
             } elseif ($node instanceof InlineFragmentNode) {
                 $typeCondition = $node->typeCondition;
-                $fragmentScope = $typeCondition === null
+                $fragmentScope = $typeCondition === null // @phpstan-ignore identical.alwaysFalse (graphql-php 14 types typeCondition as non-null)
                     ? $scope
                     : $this->compositeType($typeCondition);
                 $this->collectFields($selection, $node->selectionSet, $fragmentScope, $nodeConditions);

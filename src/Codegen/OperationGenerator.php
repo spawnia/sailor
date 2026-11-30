@@ -91,7 +91,7 @@ class OperationGenerator implements ClassGenerator
         foreach ($operation->variableDefinitions as $variableDefinition) {
             $type = $this->inputType($variableDefinition->type);
 
-            $typeConfig = $this->types[Type::getNamedType($type)->name]; // @phpstan-ignore offsetAccess.invalidOffset, method.nonObject (name is string, but typed as mixed in older graphql-php)
+            $typeConfig = $this->types[Type::getNamedType($type)->name]; // @phpstan-ignore offsetAccess.invalidOffset, method.nonObject, property.nonObject (name is string, but typed as mixed in older graphql-php)
             assert($typeConfig instanceof InputTypeConfig);
 
             $builder->addVariable(
@@ -238,7 +238,7 @@ class OperationGenerator implements ClassGenerator
         } elseif ($namedType instanceof AbstractType) {
             /** @var PolymorphicMapping $mapping */
             $mapping = [];
-            foreach ($this->schema->getPossibleTypes($namedType) as $objectType) {
+            foreach ($this->schema->getPossibleTypes($namedType) as $objectType) { // @phpstan-ignore argument.type (graphql-php 14 does not accept AbstractType)
                 $mapping[$objectType->name] = '\\' . self::subNamespace($namespace, $field->responseName) . '\\' . Escaper::escapeClassName($objectType->name);
             }
 
