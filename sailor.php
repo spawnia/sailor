@@ -3,7 +3,7 @@
 use Spawnia\Sailor;
 
 return [
-    'example' => new class() extends Sailor\EndpointConfig {
+    'example' => new class extends Sailor\EndpointConfig {
         public function makeClient(): Sailor\Client
         {
             // You may use one of the built-in clients, such as Guzzle, or bring your own.
