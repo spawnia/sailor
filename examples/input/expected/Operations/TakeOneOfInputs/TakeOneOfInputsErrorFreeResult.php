@@ -1,10 +1,10 @@
 <?php declare(strict_types=1);
 
-namespace Spawnia\Sailor\Input\Operations\TakeLookup;
+namespace Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 
-class TakeLookupErrorFreeResult extends \Spawnia\Sailor\ErrorFreeResult
+class TakeOneOfInputsErrorFreeResult extends \Spawnia\Sailor\ErrorFreeResult
 {
-    public TakeLookup $data;
+    public TakeOneOfInputs $data;
 
     public static function endpoint(): string
     {

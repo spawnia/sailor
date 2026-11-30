@@ -12,9 +12,9 @@ final class OneOfInputTypeConfigTest extends TestCase
 {
     public function testSuffixesVariantNamesThatDifferOnlyInCase(): void
     {
-        $typeConfig = $this->lookupTypeConfig('a: ID, A: ID');
+        $typeConfig = $this->someOneOfTypeConfig('a: ID, A: ID');
 
-        self::assertSame('\Foo\Types\Lookup\ByA|\Foo\Types\Lookup\ByA_', $typeConfig->inputTypeReference());
+        self::assertSame('\Foo\Types\SomeOneOf\ByA|\Foo\Types\SomeOneOf\ByA_', $typeConfig->inputTypeReference());
     }
 
     /** @return iterable<array{string}> */
@@ -27,31 +27,31 @@ final class OneOfInputTypeConfigTest extends TestCase
     /** @dataProvider invalidFields */
     public function testRejectsInvalidFields(string $fields): void
     {
-        $typeConfig = $this->lookupTypeConfig($fields);
+        $typeConfig = $this->someOneOfTypeConfig($fields);
 
         $this->expectExceptionObject(new \InvalidArgumentException(
-            'OneOf input field Lookup.id must be nullable and have no default value.'
+            'OneOf input field SomeOneOf.id must be nullable and have no default value.'
         ));
         iterator_to_array($typeConfig->generateClasses());
     }
 
-    protected function lookupTypeConfig(string $fields): OneOfInputTypeConfig
+    protected function someOneOfTypeConfig(string $fields): OneOfInputTypeConfig
     {
         $schema = Generator::buildSchema(/* @lang GraphQL */ <<<GRAPHQL
             type Query {
-                lookup(lookup: Lookup): Int
+                takeOneOf(oneOf: SomeOneOf): Int
             }
 
-            input Lookup @oneOf {
+            input SomeOneOf @oneOf {
                 {$fields}
             }
             GRAPHQL);
-        $lookup = $schema->getType('Lookup');
-        assert($lookup instanceof InputObjectType);
+        $someOneOf = $schema->getType('SomeOneOf');
+        assert($someOneOf instanceof InputObjectType);
 
         $endpointConfig = \Mockery::mock(EndpointConfig::class)->makePartial();
         $endpointConfig->allows('namespace')->andReturn('Foo');
 
-        return new OneOfInputTypeConfig($endpointConfig, $schema, $lookup);
+        return new OneOfInputTypeConfig($endpointConfig, $schema, $someOneOf);
     }
 }

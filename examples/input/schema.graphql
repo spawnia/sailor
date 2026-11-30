@@ -1,7 +1,10 @@
+type Query {
+    takeOneOfInputs(nested: NestedOneOf!, oneOf: SomeOneOf): Int
+}
+
 type Mutation {
     takeList(values: [Int]): [Int]
     takeSomeInput(input: SomeInput): Int
-    takeLookup(batch: LookupBatch!, lookup: Lookup): Int
 }
 
 input SomeInput {
@@ -12,11 +15,11 @@ input SomeInput {
     nested: SomeInput
 }
 
-input LookupBatch {
-    lookups: [Lookup!]!
+input NestedOneOf {
+    list: [SomeOneOf!]!
 }
 
-input Lookup @oneOf {
-    id: ID
-    ids: [ID!]
+input SomeOneOf @oneOf {
+    scalar: ID
+    list: [ID!]
 }

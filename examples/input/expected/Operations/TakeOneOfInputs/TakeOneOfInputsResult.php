@@ -1,14 +1,14 @@
 <?php declare(strict_types=1);
 
-namespace Spawnia\Sailor\Input\Operations\TakeLookup;
+namespace Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 
-class TakeLookupResult extends \Spawnia\Sailor\Result
+class TakeOneOfInputsResult extends \Spawnia\Sailor\Result
 {
-    public ?TakeLookup $data = null;
+    public ?TakeOneOfInputs $data = null;
 
     protected function setData(\stdClass $data): void
     {
-        $this->data = TakeLookup::fromStdClass($data);
+        $this->data = TakeOneOfInputs::fromStdClass($data);
     }
 
     /**
@@ -16,7 +16,7 @@ class TakeLookupResult extends \Spawnia\Sailor\Result
      *
      * @return static
      */
-    public static function fromData(TakeLookup $data): self
+    public static function fromData(TakeOneOfInputs $data): self
     {
         $instance = new static;
         $instance->data = $data;
@@ -24,9 +24,9 @@ class TakeLookupResult extends \Spawnia\Sailor\Result
         return $instance;
     }
 
-    public function errorFree(): TakeLookupErrorFreeResult
+    public function errorFree(): TakeOneOfInputsErrorFreeResult
     {
-        return TakeLookupErrorFreeResult::fromResult($this);
+        return TakeOneOfInputsErrorFreeResult::fromResult($this);
     }
 
     public static function endpoint(): string

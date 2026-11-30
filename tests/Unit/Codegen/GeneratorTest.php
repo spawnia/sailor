@@ -137,17 +137,17 @@ final class GeneratorTest extends TestCase
     {
         $schema = Generator::buildSchema(/* @lang GraphQL */ <<<'GRAPHQL'
             type Query {
-                lookup(lookup: Lookup): Int
+                takeOneOf(oneOf: SomeOneOf): Int
             }
 
-            input Lookup @oneOf {
+            input SomeOneOf @oneOf {
                 id: ID
             }
             GRAPHQL);
 
-        $lookup = $schema->getType('Lookup');
-        self::assertInstanceOf(InputObjectType::class, $lookup);
-        self::assertTrue(OneOfInputTypeConfig::isOneOf($lookup));
+        $someOneOf = $schema->getType('SomeOneOf');
+        self::assertInstanceOf(InputObjectType::class, $someOneOf);
+        self::assertTrue(OneOfInputTypeConfig::isOneOf($someOneOf));
     }
 
     public function testBuildsSchemaThatDefinesOneOfDirective(): void
@@ -156,16 +156,16 @@ final class GeneratorTest extends TestCase
             directive @oneOf on INPUT_OBJECT
 
             type Query {
-                lookup(lookup: Lookup): Int
+                takeOneOf(oneOf: SomeOneOf): Int
             }
 
-            input Lookup @oneOf {
+            input SomeOneOf @oneOf {
                 id: ID
             }
             GRAPHQL);
 
-        $lookup = $schema->getType('Lookup');
-        self::assertInstanceOf(InputObjectType::class, $lookup);
-        self::assertTrue(OneOfInputTypeConfig::isOneOf($lookup));
+        $someOneOf = $schema->getType('SomeOneOf');
+        self::assertInstanceOf(InputObjectType::class, $someOneOf);
+        self::assertTrue(OneOfInputTypeConfig::isOneOf($someOneOf));
     }
 }

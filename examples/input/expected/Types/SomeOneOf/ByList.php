@@ -1,20 +1,20 @@
 <?php declare(strict_types=1);
 
-namespace Spawnia\Sailor\Input\Types\Lookup;
+namespace Spawnia\Sailor\Input\Types\SomeOneOf;
 
 /**
- * @property int|string $id
+ * @property array<int|string> $list
  */
-final class ById extends \Spawnia\Sailor\OneOfInput
+final class ByList extends \Spawnia\Sailor\OneOfInput
 {
     /**
-     * @param int|string $value
+     * @param array<int|string> $value
      */
     public static function make($value): self
     {
         $instance = new self;
 
-        $instance->__set('id', $value);
+        $instance->__set('list', $value);
 
         return $instance;
     }
@@ -25,13 +25,13 @@ final class ById extends \Spawnia\Sailor\OneOfInput
         static $converters;
 
         return $converters ??= [
-            'id' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\IDConverter),
+            'list' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\ListConverter(new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\IDConverter))),
         ];
     }
 
     public static function typeName(): string
     {
-        return 'Lookup';
+        return 'SomeOneOf';
     }
 
     public static function endpoint(): string

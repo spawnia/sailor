@@ -7,13 +7,13 @@ use Spawnia\Sailor\Configuration;
 use Spawnia\Sailor\EndpointConfig;
 use Spawnia\Sailor\Error\InvalidDataException;
 use Spawnia\Sailor\Input\Operations\TakeList;
-use Spawnia\Sailor\Input\Operations\TakeLookup;
+use Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 use Spawnia\Sailor\Input\Operations\TakeSomeInput;
-use Spawnia\Sailor\Input\Types\Lookup\ById;
-use Spawnia\Sailor\Input\Types\Lookup\ByIds;
-use Spawnia\Sailor\Input\Types\Lookup\Converter as LookupConverter;
-use Spawnia\Sailor\Input\Types\LookupBatch;
+use Spawnia\Sailor\Input\Types\NestedOneOf;
 use Spawnia\Sailor\Input\Types\SomeInput;
+use Spawnia\Sailor\Input\Types\SomeOneOf\ByList;
+use Spawnia\Sailor\Input\Types\SomeOneOf\ByScalar;
+use Spawnia\Sailor\Input\Types\SomeOneOf\Converter as SomeOneOfConverter;
 use Spawnia\Sailor\Response;
 use Spawnia\Sailor\Testing\MockClient;
 use Spawnia\Sailor\Tests\TestCase;
@@ -87,44 +87,44 @@ final class InputTest extends TestCase
         $endpoint = \Mockery::mock(EndpointConfig::class);
         $endpoint->allows('makeClient')->andReturn($client);
         $endpoint->allows('handleEvent');
-        Configuration::setEndpointFor(TakeLookup::class, $endpoint);
+        Configuration::setEndpointFor(TakeOneOfInputs::class, $endpoint);
 
-        TakeLookup::execute(
-            LookupBatch::make([
-                ByIds::make([2, 3]),
-                ById::make(4),
+        TakeOneOfInputs::execute(
+            NestedOneOf::make([
+                ByList::make([2, 3]),
+                ByScalar::make(4),
             ]),
-            ById::make(1),
+            ByScalar::make(1),
         );
 
         self::assertCount(1, $client->storedRequests);
         self::assertJsonStringEqualsJsonString(
-            '{"batch":{"lookups":[{"ids":["2","3"]},{"id":"4"}]},"lookup":{"id":"1"}}',
+            '{"nested":{"list":[{"list":["2","3"]},{"scalar":"4"}]},"oneOf":{"scalar":"1"}}',
             \Safe\json_encode($client->storedRequests[0]->variables),
         );
     }
 
     public function testOneOfInputFromStdClass(): void
     {
-        $input = LookupBatch::fromStdClass((object) [
-            'lookups' => [
-                (object) ['ids' => ['2', '3']],
-                (object) ['id' => '4'],
+        $input = NestedOneOf::fromStdClass((object) [
+            'list' => [
+                (object) ['list' => ['2', '3']],
+                (object) ['scalar' => '4'],
             ],
         ]);
 
-        [$byIds, $byId] = $input->lookups;
-        self::assertInstanceOf(ByIds::class, $byIds);
-        self::assertSame(['2', '3'], $byIds->ids);
-        self::assertInstanceOf(ById::class, $byId);
-        self::assertSame('4', $byId->id);
+        [$byList, $byScalar] = $input->list;
+        self::assertInstanceOf(ByList::class, $byList);
+        self::assertSame(['2', '3'], $byList->list);
+        self::assertInstanceOf(ByScalar::class, $byScalar);
+        self::assertSame('4', $byScalar->scalar);
     }
 
     public function testRejectsOneOfInputWithNoField(): void
     {
         $this->assertRejectsOneOfInput(
             new \stdClass(),
-            'OneOf input object "Lookup" must specify exactly one field.',
+            'OneOf input object "SomeOneOf" must specify exactly one field.',
         );
     }
 
@@ -132,10 +132,10 @@ final class InputTest extends TestCase
     {
         $this->assertRejectsOneOfInput(
             (object) [
-                'id' => '1',
-                'ids' => ['2'],
+                'scalar' => '1',
+                'list' => ['2'],
             ],
-            'OneOf input object "Lookup" must specify exactly one field, but 2 fields were provided.',
+            'OneOf input object "SomeOneOf" must specify exactly one field, but 2 fields were provided.',
         );
     }
 
@@ -143,39 +143,39 @@ final class InputTest extends TestCase
     {
         $this->assertRejectsOneOfInput(
             (object) ['unknown' => '1'],
-            'OneOf input object "Lookup" must specify exactly one field.',
+            'OneOf input object "SomeOneOf" must specify exactly one field.',
         );
     }
 
     public function testRejectsNullOneOfInputField(): void
     {
-        $byId = ById::make(1);
+        $byScalar = ByScalar::make(1);
 
         $this->expectExceptionObject(new \InvalidArgumentException(
-            'OneOf input object "Lookup" field "id" must be non-null.'
+            'OneOf input object "SomeOneOf" field "scalar" must be non-null.'
         ));
-        $byId->__set('id', null);
+        $byScalar->__set('scalar', null);
     }
 
     public function testRejectsOneOfInputThatIsNoObject(): void
     {
         $this->expectExceptionObject(new \InvalidArgumentException('Expected a OneOf input object.'));
-        (new LookupConverter())->fromGraphQL('1');
+        (new SomeOneOfConverter())->fromGraphQL('1');
     }
 
     public function testRejectsSerializingNonVariant(): void
     {
         $this->expectExceptionObject(new \InvalidArgumentException('Expected a variant of the OneOf input object.'));
-        (new LookupConverter())->toGraphQL(LookupBatch::make([]));
+        (new SomeOneOfConverter())->toGraphQL(NestedOneOf::make([]));
     }
 
-    protected function assertRejectsOneOfInput(\stdClass $lookup, string $message): void
+    protected function assertRejectsOneOfInput(\stdClass $oneOf, string $message): void
     {
         $this->expectExceptionObject(new InvalidDataException(
-            "input: Invalid value for field lookups. {$message}"
+            "input: Invalid value for field list. {$message}"
         ));
 
-        LookupBatch::fromStdClass((object) ['lookups' => [$lookup]]);
+        NestedOneOf::fromStdClass((object) ['list' => [$oneOf]]);
     }
 
     public function testMake(): void

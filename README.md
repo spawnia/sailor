@@ -417,11 +417,11 @@ $input->secondOptional = Spawnia\Sailor\ObjectLike::UNDEFINED;
 ### OneOf inputs
 
 For an input object marked `@oneOf`, Sailor generates one class per field.
-For `input Lookup @oneOf { id: ID, ids: [ID!] }`, use `Types\Lookup\ById::make(1)` or `Types\Lookup\ByIds::make([1, 2])`.
+For `input SomeOneOf @oneOf { scalar: ID, list: [ID!] }`, use `Types\SomeOneOf\ByScalar::make(1)` or `Types\SomeOneOf\ByList::make([1, 2])`.
 Sailor documents both alternatives as a union and sends only the selected field.
 The selected value must be non-null.
 
-If you previously used `Types\Lookup::make(...)` for this input, switch to the variant for the field you set when you regenerate the code.
+If you previously used `Types\SomeOneOf::make(...)` for this input, switch to the variant for the field you set when you regenerate the code.
 
 ### Events
 

@@ -1,24 +1,24 @@
 <?php declare(strict_types=1);
 
-namespace Spawnia\Sailor\Input\Operations\TakeLookup;
+namespace Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 
 /**
  * @property string $__typename
- * @property int|null $takeLookup
+ * @property int|null $takeOneOfInputs
  */
-class TakeLookup extends \Spawnia\Sailor\ObjectLike
+class TakeOneOfInputs extends \Spawnia\Sailor\ObjectLike
 {
     /**
-     * @param int|null $takeLookup
+     * @param int|null $takeOneOfInputs
      */
     public static function make(
-        $takeLookup = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
+        $takeOneOfInputs = 'Special default value that allows Sailor to differentiate between explicitly passing null and not passing a value at all.',
     ): self {
         $instance = new self;
 
-        $instance->__typename = 'Mutation';
-        if ($takeLookup !== self::UNDEFINED) {
-            $instance->__set('takeLookup', $takeLookup);
+        $instance->__typename = 'Query';
+        if ($takeOneOfInputs !== self::UNDEFINED) {
+            $instance->__set('takeOneOfInputs', $takeOneOfInputs);
         }
 
         return $instance;
@@ -31,7 +31,7 @@ class TakeLookup extends \Spawnia\Sailor\ObjectLike
 
         return $converters ??= [
             '__typename' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\StringConverter),
-            'takeLookup' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\IntConverter),
+            'takeOneOfInputs' => new \Spawnia\Sailor\Convert\NullConverter(new \Spawnia\Sailor\Convert\IntConverter),
         ];
     }
 

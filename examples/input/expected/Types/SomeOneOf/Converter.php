@@ -1,14 +1,14 @@
 <?php declare(strict_types=1);
 
-namespace Spawnia\Sailor\Input\Types\Lookup;
+namespace Spawnia\Sailor\Input\Types\SomeOneOf;
 
 class Converter extends \Spawnia\Sailor\Convert\OneOfInputConverter
 {
     protected function variants(): array
     {
         return [
-            'id' => ById::class,
-            'ids' => ByIds::class,
+            'scalar' => ByScalar::class,
+            'list' => ByList::class,
         ];
     }
 
