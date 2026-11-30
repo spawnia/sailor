@@ -9,6 +9,7 @@ use Spawnia\Sailor\Convert\ListConverter;
 use Spawnia\Sailor\Convert\NonNullConverter;
 use Spawnia\Sailor\Convert\NullConverter;
 
+/** @internal */
 class TypeWrapper
 {
     public static function phpDoc(

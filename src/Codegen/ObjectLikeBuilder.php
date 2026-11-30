@@ -14,7 +14,11 @@ use Spawnia\Sailor\OneOfInput;
 use Spawnia\Sailor\Type\InputTypeConfig;
 use Spawnia\Sailor\Type\TypeConfig;
 
-/** @phpstan-type PropertyArgs array{string, Type, string, string, mixed, bool} */
+/**
+ * @phpstan-type PropertyArgs array{string, Type, string, string, mixed, bool}
+ *
+ * @internal
+ */
 class ObjectLikeBuilder
 {
     private bool $isInputType;

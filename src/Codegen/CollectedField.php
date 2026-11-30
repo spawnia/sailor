@@ -4,6 +4,7 @@ namespace Spawnia\Sailor\Codegen;
 
 use GraphQL\Type\Definition\Type;
 
+/** @internal */
 class CollectedField
 {
     public string $responseName;

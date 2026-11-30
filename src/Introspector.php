@@ -9,6 +9,7 @@ use Spawnia\Sailor\Error\Error;
 use Spawnia\Sailor\Error\ResultErrorsException;
 use stdClass;
 
+/** @internal */
 class Introspector
 {
     protected EndpointConfig $endpointConfig;

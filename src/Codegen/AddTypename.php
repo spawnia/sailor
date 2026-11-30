@@ -11,6 +11,7 @@ use GraphQL\Language\AST\SelectionSetNode;
 use GraphQL\Language\Parser;
 use GraphQL\Type\Introspection;
 
+/** @internal */
 class AddTypename
 {
     public static function modify(DocumentNode &$document): void

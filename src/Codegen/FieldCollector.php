@@ -25,7 +25,11 @@ use GraphQL\Type\Schema;
 use GraphQL\Utils\TypeComparators;
 use Spawnia\Sailor\Type\TypeConfig;
 
-/** Merges the fields of an operation as in https://spec.graphql.org/October2021/#CollectFields(), per concrete object type. */
+/**
+ * Merges the fields of an operation as in https://spec.graphql.org/October2021/#CollectFields(), per concrete object type.
+ *
+ * @internal
+ */
 class FieldCollector
 {
     protected Schema $schema;

@@ -585,6 +585,12 @@ To clean up the log after performing tests, use `Log::clear()`.
 
 You can find examples of how a project would use Sailor within [examples](examples).
 
+## Versioning
+
+Sailor follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Within a major version, code generated for the same schema and operations stays compatible.
+Elements marked `@internal` may change in any release.
+
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
