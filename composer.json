@@ -46,7 +46,7 @@
     "phpstan/phpstan-strict-rules": "^1 || ^2",
     "phpunit/phpunit": "^9.6.22 || ^10.5.45 || ^11.5.10 || ^12.0.5",
     "react/async": "^4",
-    "react/http": "^1",
+    "react/http": "^1.4",
     "spawnia/phpunit-assert-directory": "^2.1",
     "symfony/var-dumper": "^5.2.3 || ^6 || ^7 || ^8",
     "thecodingmachine/phpstan-safe-rule": "^1.1"
@@ -87,6 +87,11 @@
       "ocramius/package-versions": true,
       "php-http/discovery": false,
       "phpstan/extension-installer": true
+    },
+    "policy": {
+      "advisories": {
+        "block": false
+      }
     },
     "preferred-install": "dist",
     "sort-packages": true
