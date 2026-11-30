@@ -7,8 +7,8 @@ class Converter extends \Spawnia\Sailor\Convert\OneOfInputConverter
     protected function variants(): array
     {
         return [
-            'scalar' => ByScalar::class,
-            'list' => ByList::class,
+            'scalar' => Scalar::class,
+            'list' => _List::class,
         ];
     }
 

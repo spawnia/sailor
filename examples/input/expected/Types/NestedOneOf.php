@@ -3,12 +3,12 @@
 namespace Spawnia\Sailor\Input\Types;
 
 /**
- * @property array<\Spawnia\Sailor\Input\Types\SomeOneOf\ByList|\Spawnia\Sailor\Input\Types\SomeOneOf\ByScalar> $list
+ * @property array<\Spawnia\Sailor\Input\Types\SomeOneOf\_List|\Spawnia\Sailor\Input\Types\SomeOneOf\Scalar> $list
  */
 class NestedOneOf extends \Spawnia\Sailor\ObjectLike
 {
     /**
-     * @param array<\Spawnia\Sailor\Input\Types\SomeOneOf\ByList|\Spawnia\Sailor\Input\Types\SomeOneOf\ByScalar> $list
+     * @param array<\Spawnia\Sailor\Input\Types\SomeOneOf\_List|\Spawnia\Sailor\Input\Types\SomeOneOf\Scalar> $list
      */
     public static function make($list): self
     {

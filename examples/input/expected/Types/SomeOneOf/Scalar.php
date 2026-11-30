@@ -3,18 +3,18 @@
 namespace Spawnia\Sailor\Input\Types\SomeOneOf;
 
 /**
- * @property array<int|string> $list
+ * @property int|string $scalar
  */
-final class ByList extends \Spawnia\Sailor\OneOfInput
+final class Scalar extends \Spawnia\Sailor\OneOfInput
 {
     /**
-     * @param array<int|string> $value
+     * @param int|string $value
      */
     public static function make($value): self
     {
         $instance = new self;
 
-        $instance->__set('list', $value);
+        $instance->__set('scalar', $value);
 
         return $instance;
     }
@@ -25,7 +25,7 @@ final class ByList extends \Spawnia\Sailor\OneOfInput
         static $converters;
 
         return $converters ??= [
-            'list' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\ListConverter(new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\IDConverter))),
+            'scalar' => new \Spawnia\Sailor\Convert\NonNullConverter(new \Spawnia\Sailor\Convert\IDConverter),
         ];
     }
 

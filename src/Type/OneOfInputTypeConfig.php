@@ -113,13 +113,13 @@ class OneOfInputTypeConfig implements TypeConfig, InputTypeConfig
     protected function variantNames(): array
     {
         $names = [];
-        $used = [];
+        $used = ['converter' => true];
         $fields = array_keys($this->inputObjectType->getFields());
         // Sorting strings cannot fail.
         // phpstan-safe-rule 1.1 has no error identifier.
         sort($fields, SORT_STRING); // @phpstan-ignore-line
         foreach ($fields as $name) {
-            $variant = 'By' . ucfirst($name);
+            $variant = Escaper::escapeClassName(ucfirst($name));
             // GraphQL field names are case-sensitive while PHP class names are not.
             while (isset($used[strtolower($variant)])) {
                 $variant .= '_';

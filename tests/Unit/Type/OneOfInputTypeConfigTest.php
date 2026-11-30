@@ -14,7 +14,14 @@ final class OneOfInputTypeConfigTest extends TestCase
     {
         $typeConfig = $this->someOneOfTypeConfig('a: ID, A: ID');
 
-        self::assertSame('\Foo\Types\SomeOneOf\ByA|\Foo\Types\SomeOneOf\ByA_', $typeConfig->inputTypeReference());
+        self::assertSame('\Foo\Types\SomeOneOf\A|\Foo\Types\SomeOneOf\A_', $typeConfig->inputTypeReference());
+    }
+
+    public function testSuffixesVariantNameThatCollidesWithConverter(): void
+    {
+        $typeConfig = $this->someOneOfTypeConfig('converter: ID');
+
+        self::assertSame('\Foo\Types\SomeOneOf\Converter_', $typeConfig->inputTypeReference());
     }
 
     /** @return iterable<array{string}> */

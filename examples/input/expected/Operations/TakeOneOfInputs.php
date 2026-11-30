@@ -9,7 +9,7 @@ class TakeOneOfInputs extends \Spawnia\Sailor\Operation
 {
     /**
      * @param \Spawnia\Sailor\Input\Types\NestedOneOf $nested
-     * @param \Spawnia\Sailor\Input\Types\SomeOneOf\ByList|\Spawnia\Sailor\Input\Types\SomeOneOf\ByScalar|null $oneOf
+     * @param \Spawnia\Sailor\Input\Types\SomeOneOf\_List|\Spawnia\Sailor\Input\Types\SomeOneOf\Scalar|null $oneOf
      */
     public static function execute(
         $nested,

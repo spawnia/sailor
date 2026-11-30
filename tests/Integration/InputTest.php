@@ -11,9 +11,9 @@ use Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 use Spawnia\Sailor\Input\Operations\TakeSomeInput;
 use Spawnia\Sailor\Input\Types\NestedOneOf;
 use Spawnia\Sailor\Input\Types\SomeInput;
-use Spawnia\Sailor\Input\Types\SomeOneOf\ByList;
-use Spawnia\Sailor\Input\Types\SomeOneOf\ByScalar;
+use Spawnia\Sailor\Input\Types\SomeOneOf\_List;
 use Spawnia\Sailor\Input\Types\SomeOneOf\Converter as SomeOneOfConverter;
+use Spawnia\Sailor\Input\Types\SomeOneOf\Scalar;
 use Spawnia\Sailor\Response;
 use Spawnia\Sailor\Testing\MockClient;
 use Spawnia\Sailor\Tests\TestCase;
@@ -91,10 +91,10 @@ final class InputTest extends TestCase
 
         TakeOneOfInputs::execute(
             NestedOneOf::make([
-                ByList::make([2, 3]),
-                ByScalar::make(4),
+                _List::make([2, 3]),
+                Scalar::make(4),
             ]),
-            ByScalar::make(1),
+            Scalar::make(1),
         );
 
         self::assertCount(1, $client->storedRequests);
@@ -113,11 +113,11 @@ final class InputTest extends TestCase
             ],
         ]);
 
-        [$byList, $byScalar] = $input->list;
-        self::assertInstanceOf(ByList::class, $byList);
-        self::assertSame(['2', '3'], $byList->list);
-        self::assertInstanceOf(ByScalar::class, $byScalar);
-        self::assertSame('4', $byScalar->scalar);
+        [$list, $scalar] = $input->list;
+        self::assertInstanceOf(_List::class, $list);
+        self::assertSame(['2', '3'], $list->list);
+        self::assertInstanceOf(Scalar::class, $scalar);
+        self::assertSame('4', $scalar->scalar);
     }
 
     public function testRejectsOneOfInputWithNoField(): void
@@ -149,12 +149,12 @@ final class InputTest extends TestCase
 
     public function testRejectsNullOneOfInputField(): void
     {
-        $byScalar = ByScalar::make(1);
+        $scalar = Scalar::make(1);
 
         $this->expectExceptionObject(new \InvalidArgumentException(
             'OneOf input object "SomeOneOf" field "scalar" must be non-null.'
         ));
-        $byScalar->__set('scalar', null);
+        $scalar->__set('scalar', null);
     }
 
     public function testRejectsOneOfInputThatIsNoObject(): void
