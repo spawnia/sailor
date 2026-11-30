@@ -50,7 +50,7 @@ class Generator
         Validator::validateDocumentWithSchema($schema, $document);
 
         $wireDocument = $document->cloneDeep();
-        AddTypename::modify($wireDocument);
+        AddTypename::modify($wireDocument); // @phpstan-ignore argument.type (graphql-php 14 types cloneDeep() as Node)
 
         // Validate again to ensure the modifications we made were safe
         Validator::validateDocumentWithSchema($schema, $wireDocument);
