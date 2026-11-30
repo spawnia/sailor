@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0](https://github.com/spawnia/sailor/compare/v1.5.0...v2.0.0) (2026-11-30)
+
+### ⚠ BREAKING CHANGES
+
+* Regenerated code replaces the class of each @oneOf input object with one class per field, named after the field, in a namespace named after the input object. Construct the class of the field you set instead of the former input class.
+
+### Features
+
+* generate typed OneOf input objects ([#152](https://github.com/spawnia/sailor/issues/152)) ([c735831](https://github.com/spawnia/sailor/commit/c7358312420ec205de7790f21333dfd60277ac7e))
+
 ## v1.5.0
 
 ### Changed
