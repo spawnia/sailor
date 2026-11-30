@@ -11,6 +11,7 @@ use Spawnia\Sailor\Input\Operations\TakeLookup;
 use Spawnia\Sailor\Input\Operations\TakeSomeInput;
 use Spawnia\Sailor\Input\Types\Lookup\ById;
 use Spawnia\Sailor\Input\Types\Lookup\ByIds;
+use Spawnia\Sailor\Input\Types\Lookup\Converter as LookupConverter;
 use Spawnia\Sailor\Input\Types\LookupBatch;
 use Spawnia\Sailor\Input\Types\SomeInput;
 use Spawnia\Sailor\Response;
@@ -154,6 +155,18 @@ final class InputTest extends TestCase
             'OneOf input object "Lookup" field "id" must be non-null.'
         ));
         $byId->__set('id', null);
+    }
+
+    public function testRejectsOneOfInputThatIsNoObject(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('Expected a OneOf input object.'));
+        (new LookupConverter())->fromGraphQL('1');
+    }
+
+    public function testRejectsSerializingNonVariant(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('Expected a variant of the OneOf input object.'));
+        (new LookupConverter())->toGraphQL(LookupBatch::make([]));
     }
 
     protected function assertRejectsOneOfInput(\stdClass $lookup, string $message): void
