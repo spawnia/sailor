@@ -4,7 +4,9 @@ namespace Spawnia\Sailor\Codegen;
 
 use GraphQL\Error\Error;
 use GraphQL\Error\SyntaxError;
+use GraphQL\Language\AST\DirectiveDefinitionNode;
 use GraphQL\Language\Parser;
+use GraphQL\Type\Definition\Directive;
 use GraphQL\Type\Schema;
 use GraphQL\Utils\BuildSchema;
 use Nette\PhpGenerator\ClassType;
@@ -189,7 +191,26 @@ class Generator
             $this->endpointConfig->schemaPath()
         );
 
-        return BuildSchema::build($schemaString);
+        return static::buildSchema($schemaString);
+    }
+
+    public static function buildSchema(string $schemaString): Schema
+    {
+        $document = Parser::parse($schemaString);
+        if (defined(Directive::class . '::ONE_OF_NAME')) {
+            return BuildSchema::build($document);
+        }
+
+        foreach ($document->definitions as $definition) {
+            if ($definition instanceof DirectiveDefinitionNode
+                && $definition->name->value === 'oneOf'
+            ) {
+                return BuildSchema::build($document);
+            }
+        }
+
+        // TODO remove when the minimum graphql-php version is 15.21, which has the built-in @oneOf directive
+        return BuildSchema::build("{$schemaString}\ndirective @oneOf on INPUT_OBJECT\n");
     }
 
     /** @return array<string, \GraphQL\Language\AST\DocumentNode> */

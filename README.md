@@ -414,6 +414,15 @@ $input = SomeInput::make(requiredID: 1);
 $input->secondOptional = Spawnia\Sailor\ObjectLike::UNDEFINED;
 ```
 
+### OneOf inputs
+
+For an input object marked `@oneOf`, Sailor generates one class per field, named after the field.
+For `input SomeOneOf @oneOf { scalar: ID, list: [ID!] }`, use `Types\SomeOneOf\Scalar::make(1)` or `Types\SomeOneOf\_List::make([1, 2])`.
+Sailor documents both alternatives as a union and sends only the selected field.
+The selected value must be non-null.
+
+If you previously used `Types\SomeOneOf::make(...)` for this input, switch to the variant for the field you set when you regenerate the code.
+
 ### Events
 
 Sailor calls `EndpointConfig::handleEvent()` with the following events during the execution lifecycle:
@@ -579,4 +588,3 @@ You can find examples of how a project would use Sailor within [examples](exampl
 ## Changelog
 
 See [`CHANGELOG.md`](CHANGELOG.md).
-

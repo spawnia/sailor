@@ -1,3 +1,7 @@
+type Query {
+    takeOneOfInputs(nested: NestedOneOf!, oneOf: SomeOneOf): Int
+}
+
 type Mutation {
     takeList(values: [Int]): [Int]
     takeSomeInput(input: SomeInput): Int
@@ -9,4 +13,13 @@ input SomeInput {
     properties: [String!]
     matrix: [[Int]!]!
     nested: SomeInput
+}
+
+input NestedOneOf {
+    list: [SomeOneOf!]!
+}
+
+input SomeOneOf @oneOf {
+    scalar: ID
+    list: [ID!]
 }

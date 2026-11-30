@@ -5,9 +5,11 @@ namespace Spawnia\Sailor\Tests\Unit\Codegen;
 use GraphQL\Language\AST\FragmentDefinitionNode;
 use GraphQL\Language\AST\NameNode;
 use GraphQL\Language\AST\OperationDefinitionNode;
+use GraphQL\Type\Definition\InputObjectType;
 use Spawnia\Sailor\Codegen\Generator;
 use Spawnia\Sailor\EndpointConfig;
 use Spawnia\Sailor\Tests\TestCase;
+use Spawnia\Sailor\Type\OneOfInputTypeConfig;
 
 final class GeneratorTest extends TestCase
 {
@@ -129,5 +131,41 @@ final class GeneratorTest extends TestCase
             'C:\Users\user\project/generated/Operations',
             "\\Safe\\realpath(__DIR__ . '/../../sailor.php')",
         ];
+    }
+
+    public function testBuildsSchemaWithOneOfInput(): void
+    {
+        $schema = Generator::buildSchema(/* @lang GraphQL */ <<<'GRAPHQL'
+            type Query {
+                takeOneOf(oneOf: SomeOneOf): Int
+            }
+
+            input SomeOneOf @oneOf {
+                id: ID
+            }
+            GRAPHQL);
+
+        $someOneOf = $schema->getType('SomeOneOf');
+        self::assertInstanceOf(InputObjectType::class, $someOneOf);
+        self::assertTrue(OneOfInputTypeConfig::isOneOf($someOneOf));
+    }
+
+    public function testBuildsSchemaThatDefinesOneOfDirective(): void
+    {
+        $schema = Generator::buildSchema(/* @lang GraphQL */ <<<'GRAPHQL'
+            directive @oneOf on INPUT_OBJECT
+
+            type Query {
+                takeOneOf(oneOf: SomeOneOf): Int
+            }
+
+            input SomeOneOf @oneOf {
+                id: ID
+            }
+            GRAPHQL);
+
+        $someOneOf = $schema->getType('SomeOneOf');
+        self::assertInstanceOf(InputObjectType::class, $someOneOf);
+        self::assertTrue(OneOfInputTypeConfig::isOneOf($someOneOf));
     }
 }

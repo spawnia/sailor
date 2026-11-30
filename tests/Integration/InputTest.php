@@ -7,9 +7,15 @@ use Spawnia\Sailor\Configuration;
 use Spawnia\Sailor\EndpointConfig;
 use Spawnia\Sailor\Error\InvalidDataException;
 use Spawnia\Sailor\Input\Operations\TakeList;
+use Spawnia\Sailor\Input\Operations\TakeOneOfInputs;
 use Spawnia\Sailor\Input\Operations\TakeSomeInput;
+use Spawnia\Sailor\Input\Types\NestedOneOf;
 use Spawnia\Sailor\Input\Types\SomeInput;
+use Spawnia\Sailor\Input\Types\SomeOneOf\_List;
+use Spawnia\Sailor\Input\Types\SomeOneOf\Converter as SomeOneOfConverter;
+use Spawnia\Sailor\Input\Types\SomeOneOf\Scalar;
 use Spawnia\Sailor\Response;
+use Spawnia\Sailor\Testing\MockClient;
 use Spawnia\Sailor\Tests\TestCase;
 
 final class InputTest extends TestCase
@@ -70,6 +76,106 @@ final class InputTest extends TestCase
 
         $result = TakeList::execute($values);
         self::assertNull($result->data);
+    }
+
+    public function testOneOfVariables(): void
+    {
+        $client = new MockClient(static fn (): Response => Response::fromStdClass((object) [
+            'data' => null,
+        ]));
+
+        $endpoint = \Mockery::mock(EndpointConfig::class);
+        $endpoint->allows('makeClient')->andReturn($client);
+        $endpoint->allows('handleEvent');
+        Configuration::setEndpointFor(TakeOneOfInputs::class, $endpoint);
+
+        TakeOneOfInputs::execute(
+            NestedOneOf::make([
+                _List::make([2, 3]),
+                Scalar::make(4),
+            ]),
+            Scalar::make(1),
+        );
+
+        self::assertCount(1, $client->storedRequests);
+        self::assertJsonStringEqualsJsonString(
+            '{"nested":{"list":[{"list":["2","3"]},{"scalar":"4"}]},"oneOf":{"scalar":"1"}}',
+            \Safe\json_encode($client->storedRequests[0]->variables),
+        );
+    }
+
+    public function testOneOfInputFromStdClass(): void
+    {
+        $input = NestedOneOf::fromStdClass((object) [
+            'list' => [
+                (object) ['list' => ['2', '3']],
+                (object) ['scalar' => '4'],
+            ],
+        ]);
+
+        [$list, $scalar] = $input->list;
+        self::assertInstanceOf(_List::class, $list);
+        self::assertSame(['2', '3'], $list->list);
+        self::assertInstanceOf(Scalar::class, $scalar);
+        self::assertSame('4', $scalar->scalar);
+    }
+
+    public function testRejectsOneOfInputWithNoField(): void
+    {
+        $this->assertRejectsOneOfInput(
+            new \stdClass(),
+            'OneOf input object "SomeOneOf" must specify exactly one field.',
+        );
+    }
+
+    public function testRejectsOneOfInputWithBothFields(): void
+    {
+        $this->assertRejectsOneOfInput(
+            (object) [
+                'scalar' => '1',
+                'list' => ['2'],
+            ],
+            'OneOf input object "SomeOneOf" must specify exactly one field, but 2 fields were provided.',
+        );
+    }
+
+    public function testRejectsOneOfInputWithUnknownField(): void
+    {
+        $this->assertRejectsOneOfInput(
+            (object) ['unknown' => '1'],
+            'OneOf input object "SomeOneOf" must specify exactly one field.',
+        );
+    }
+
+    public function testRejectsNullOneOfInputField(): void
+    {
+        $scalar = Scalar::make(1);
+
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'OneOf input object "SomeOneOf" field "scalar" must be non-null.'
+        ));
+        $scalar->__set('scalar', null);
+    }
+
+    public function testRejectsOneOfInputThatIsNoObject(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('Expected a OneOf input object.'));
+        (new SomeOneOfConverter())->fromGraphQL('1');
+    }
+
+    public function testRejectsSerializingNonVariant(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('Expected a variant of the OneOf input object.'));
+        (new SomeOneOfConverter())->toGraphQL(NestedOneOf::make([]));
+    }
+
+    protected function assertRejectsOneOfInput(\stdClass $oneOf, string $message): void
+    {
+        $this->expectExceptionObject(new InvalidDataException(
+            "input: Invalid value for field list. {$message}"
+        ));
+
+        NestedOneOf::fromStdClass((object) ['list' => [$oneOf]]);
     }
 
     public function testMake(): void

@@ -1,0 +1,3 @@
+query TakeOneOfInputs($nested: NestedOneOf!, $oneOf: SomeOneOf) {
+    takeOneOfInputs(nested: $nested, oneOf: $oneOf)
+}

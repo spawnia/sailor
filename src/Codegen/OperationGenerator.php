@@ -206,7 +206,7 @@ class OperationGenerator implements ClassGenerator
         $typename = new CollectedField(Introspection::TYPE_NAME_FIELD_NAME, Introspection::typeNameMetaFieldDef()->getType());
 
         foreach ($selection->fields as $typeName => $fields) {
-            $builder = new ObjectLikeBuilder($rootClassName ?? $typeName, $namespace, false);
+            $builder = new ObjectLikeBuilder($rootClassName ?? $typeName, $namespace, false, false);
 
             $this->addProperty($builder, $namespace, $typeName, $typename, false);
             foreach ($fields as $field) {
