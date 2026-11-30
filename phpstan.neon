@@ -11,10 +11,10 @@ parameters:
   - tests
   excludePaths:
   # Native PHP enums, do not work with PHP 7.4
-  - examples/custom-types/expected/Operations/MyNativeEnumQuery.php
-  - examples/custom-types/expected/Operations/MyNativeEnumQuery/MyNativeEnumQuery.php
-  - examples/custom-types/expected/TypeConverters/NativeEnumConverter.php
-  - examples/custom-types/expected/Types/NativeEnum.php
+  - examples/custom-types/expected/Operations/MyNativeEnumQuery.php (?)
+  - examples/custom-types/expected/Operations/MyNativeEnumQuery/MyNativeEnumQuery.php (?)
+  - examples/custom-types/expected/TypeConverters/NativeEnumConverter.php (?)
+  - examples/custom-types/expected/Types/NativeEnum.php (?)
   - src/Convert/NativeEnumConverter.php
   - src/Type/NativeEnumTypeConfig.php
   tmpDir: .build/phpstan
