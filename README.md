@@ -423,8 +423,6 @@ The selected value must be non-null.
 
 If you previously used `Types\Lookup::make(...)` for this input, switch to the variant for the field you set when you regenerate the code.
 
-With graphql-php versions that do not have a built-in `@oneOf` directive, declare `directive @oneOf on INPUT_OBJECT` in the schema and mark the input definition itself.
-
 ### Events
 
 Sailor calls `EndpointConfig::handleEvent()` with the following events during the execution lifecycle:
