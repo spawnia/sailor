@@ -63,7 +63,7 @@ final class IntrospectorTest extends TestCase
                 $queries[] = $query;
 
                 static $called = false;
-                $response = $called
+                $response = $called === true
                     ? self::successfulIntrospectionMock()
                     : self::responseWithErrorsMock();
                 $called = true;
@@ -95,7 +95,7 @@ final class IntrospectorTest extends TestCase
         yield [
             static function (): Response {
                 static $called = false;
-                $response = $called
+                $response = $called === true
                     ? self::responseWithErrorsMock()
                     : self::successfulIntrospectionMock();
                 $called = true;
@@ -107,7 +107,7 @@ final class IntrospectorTest extends TestCase
         yield [
             static function (): Response {
                 static $called = false;
-                $response = $called
+                $response = $called === true
                     ? self::misbehavedServerMock()
                     : self::successfulIntrospectionMock();
                 $called = true;
