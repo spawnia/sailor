@@ -31,7 +31,9 @@ class OneOfInputTypeConfig implements TypeConfig, InputTypeConfig
 
     public static function isOneOf(InputObjectType $type): bool
     {
-        if (method_exists($type, 'isOneOf') && $type->isOneOf() === true) { // @phpstan-ignore function.alreadyNarrowedType (graphql-php 14 does not have this method)
+        if (method_exists($type, 'isOneOf') // @phpstan-ignore function.alreadyNarrowedType (graphql-php 14 does not have this method)
+            && $type->isOneOf() === true
+        ) {
             return true;
         }
 
@@ -83,7 +85,8 @@ class OneOfInputTypeConfig implements TypeConfig, InputTypeConfig
                 throw new \InvalidArgumentException("OneOf input field {$this->inputObjectType->name}.{$name} must be nullable and have no default value.");
             }
 
-            // SDL fields are nullable so the other choices can be omitted. The selected field cannot be null.
+            // SDL fields are nullable so the other choices can be omitted.
+            // The selected field cannot be null.
             $builder->addInputField($name, Type::nonNull($type), $typeConfigs, null);
             yield $builder->build();
 
@@ -107,11 +110,12 @@ class OneOfInputTypeConfig implements TypeConfig, InputTypeConfig
         $names = [];
         $used = [];
         $fields = array_keys($this->inputObjectType->getFields());
-        // Sorting strings cannot fail; phpstan-safe-rule 1.1 has no error identifier.
+        // Sorting strings cannot fail.
+        // phpstan-safe-rule 1.1 has no error identifier.
         sort($fields, SORT_STRING); // @phpstan-ignore-line
         foreach ($fields as $name) {
             $variant = 'By' . ucfirst($name);
-            // GraphQL field names are case-sensitive; PHP class names are not.
+            // GraphQL field names are case-sensitive while PHP class names are not.
             while (isset($used[strtolower($variant)])) {
                 $variant .= '_';
             }

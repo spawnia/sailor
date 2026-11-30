@@ -18,7 +18,10 @@ abstract class OneOfInputConverter implements TypeConverter
         $fields = get_object_vars($value);
         $field = array_key_first($fields);
         $variants = $this->variants();
-        if (count($fields) !== 1 || ! is_string($field) || ! isset($variants[$field])) {
+        if (count($fields) !== 1
+            || ! is_string($field)
+            || ! isset($variants[$field])
+        ) {
             throw new \InvalidArgumentException('Expected exactly one field of the OneOf input object.');
         }
 
@@ -27,7 +30,9 @@ abstract class OneOfInputConverter implements TypeConverter
 
     public function toGraphQL($value): \stdClass
     {
-        if (! $value instanceof OneOfInput || ! in_array(get_class($value), $this->variants(), true)) {
+        if (! $value instanceof OneOfInput
+            || ! in_array(get_class($value), $this->variants(), true)
+        ) {
             throw new \InvalidArgumentException('Expected a variant of the OneOf input object.');
         }
 

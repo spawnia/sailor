@@ -89,7 +89,10 @@ final class InputTest extends TestCase
         Configuration::setEndpointFor(TakeLookup::class, $endpoint);
 
         TakeLookup::execute(
-            LookupBatch::make([ByIds::make([2, 3]), ById::make(4)]),
+            LookupBatch::make([
+                ByIds::make([2, 3]),
+                ById::make(4),
+            ]),
             ById::make(1),
         );
 
@@ -123,7 +126,10 @@ final class InputTest extends TestCase
 
     public function testRejectsOneOfInputWithBothFields(): void
     {
-        $this->assertRejectsOneOfInput((object) ['id' => '1', 'ids' => ['2']]);
+        $this->assertRejectsOneOfInput((object) [
+            'id' => '1',
+            'ids' => ['2'],
+        ]);
     }
 
     public function testRejectsOneOfInputWithUnknownField(): void

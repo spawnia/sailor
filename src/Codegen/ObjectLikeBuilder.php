@@ -33,14 +33,16 @@ class ObjectLikeBuilder
     /** @var array<PropertyArgs> */
     private array $optionalProperties = [];
 
-    public function __construct(string $name, string $namespace, bool $isInputType, bool $isOneOfVariant = false)
+    public function __construct(string $name, string $namespace, bool $isInputType, bool $isOneOfVariant)
     {
         $class = new ClassType(
             Escaper::escapeClassName($name),
             new PhpNamespace($namespace) // TODO drop escape when min PHP version is 8.0+
         );
 
-        $class->setExtends($isOneOfVariant ? OneOfInput::class : ObjectLike::class);
+        $class->setExtends($isOneOfVariant
+            ? OneOfInput::class
+            : ObjectLike::class);
         $class->setFinal($isOneOfVariant);
 
         $make = $class->addMethod('make');

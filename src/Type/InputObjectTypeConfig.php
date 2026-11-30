@@ -54,6 +54,7 @@ class InputObjectTypeConfig implements TypeConfig, InputTypeConfig
             $this->inputObjectType->name,
             $this->endpointConfig->typesNamespace(),
             true,
+            false,
         );
 
         foreach ($this->inputObjectType->getFields() as $name => $field) {
