@@ -121,26 +121,45 @@ final class InputTest extends TestCase
 
     public function testRejectsOneOfInputWithNoField(): void
     {
-        $this->assertRejectsOneOfInput(new \stdClass());
+        $this->assertRejectsOneOfInput(
+            new \stdClass(),
+            'OneOf input object "Lookup" must specify exactly one field.',
+        );
     }
 
     public function testRejectsOneOfInputWithBothFields(): void
     {
-        $this->assertRejectsOneOfInput((object) [
-            'id' => '1',
-            'ids' => ['2'],
-        ]);
+        $this->assertRejectsOneOfInput(
+            (object) [
+                'id' => '1',
+                'ids' => ['2'],
+            ],
+            'OneOf input object "Lookup" must specify exactly one field, but 2 fields were provided.',
+        );
     }
 
     public function testRejectsOneOfInputWithUnknownField(): void
     {
-        $this->assertRejectsOneOfInput((object) ['unknown' => '1']);
+        $this->assertRejectsOneOfInput(
+            (object) ['unknown' => '1'],
+            'OneOf input object "Lookup" must specify exactly one field.',
+        );
     }
 
-    protected function assertRejectsOneOfInput(\stdClass $lookup): void
+    public function testRejectsNullOneOfInputField(): void
+    {
+        $byId = ById::make(1);
+
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'OneOf input object "Lookup" field "id" must be non-null.'
+        ));
+        $byId->__set('id', null);
+    }
+
+    protected function assertRejectsOneOfInput(\stdClass $lookup, string $message): void
     {
         $this->expectExceptionObject(new InvalidDataException(
-            'input: Invalid value for field lookups. Expected exactly one field of the OneOf input object.'
+            "input: Invalid value for field lookups. {$message}"
         ));
 
         LookupBatch::fromStdClass((object) ['lookups' => [$lookup]]);

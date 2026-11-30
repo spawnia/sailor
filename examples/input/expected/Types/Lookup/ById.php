@@ -29,6 +29,11 @@ final class ById extends \Spawnia\Sailor\OneOfInput
         ];
     }
 
+    public static function typeName(): string
+    {
+        return 'Lookup';
+    }
+
     public static function endpoint(): string
     {
         return 'input';

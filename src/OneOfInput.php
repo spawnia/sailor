@@ -7,10 +7,13 @@ abstract class OneOfInput extends ObjectLike
 {
     protected function __construct() {}
 
+    abstract public static function typeName(): string;
+
     public function __set(string $name, $value): void
     {
         if ($value === null) {
-            throw new \InvalidArgumentException("OneOf input field {$name} must not be null.");
+            $typeName = static::typeName();
+            throw new \InvalidArgumentException("OneOf input object \"{$typeName}\" field \"{$name}\" must be non-null.");
         }
 
         parent::__set($name, $value);

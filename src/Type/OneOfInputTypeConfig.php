@@ -88,7 +88,12 @@ class OneOfInputTypeConfig implements TypeConfig, InputTypeConfig
             // SDL fields are nullable so the other choices can be omitted.
             // The selected field cannot be null.
             $builder->addInputField($name, Type::nonNull($type), $typeConfigs, null);
-            yield $builder->build();
+            $class = $builder->build();
+            $typeName = $class->addMethod('typeName');
+            $typeName->setStatic();
+            $typeName->setReturnType('string');
+            $typeName->addBody('return ?;', [$this->inputObjectType->name]);
+            yield $class;
 
             $variants->addBody("    '{$name}' => {$variant}::class,");
         }

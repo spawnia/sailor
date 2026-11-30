@@ -6,7 +6,7 @@ use Spawnia\Sailor\OneOfInput;
 
 abstract class OneOfInputConverter implements TypeConverter
 {
-    /** @return array<string, class-string<OneOfInput>> */
+    /** @return non-empty-array<string, class-string<OneOfInput>> */
     abstract protected function variants(): array;
 
     public function fromGraphQL($value): OneOfInput
@@ -18,11 +18,16 @@ abstract class OneOfInputConverter implements TypeConverter
         $fields = get_object_vars($value);
         $field = array_key_first($fields);
         $variants = $this->variants();
-        if (count($fields) !== 1
+        $fieldCount = count($fields);
+        if ($fieldCount !== 1
             || ! is_string($field)
             || ! isset($variants[$field])
         ) {
-            throw new \InvalidArgumentException('Expected exactly one field of the OneOf input object.');
+            $typeName = reset($variants)::typeName();
+            $providedCount = $fieldCount > 1
+                ? ", but {$fieldCount} fields were provided"
+                : '';
+            throw new \InvalidArgumentException("OneOf input object \"{$typeName}\" must specify exactly one field{$providedCount}.");
         }
 
         return $variants[$field]::fromStdClass($value);
