@@ -52,6 +52,13 @@ parameters:
   - "#Strict comparison using !== between .+ and 'Special default…' will always evaluate to true#"
   # TODO use name() when requiring graphql-php 15
   - '#Access to an undefined property GraphQL\\Type\\Definition\\NamedType.*::\$name.#'
+  # CI removes react/async and react/http below PHP 8.1
+  - identifiers:
+    - class.notFound
+    - function.notFound
+    paths:
+    - src/Client/ReactPhp.php
+    - tests/Unit/Client/ReactPhpTest.php
   # Install https://plugins.jetbrains.com/plugin/7677-awesome-console to make those links clickable
   editorUrl: '%%relFile%%:%%line%%'
   editorUrlTitle: '%%relFile%%:%%line%%'
