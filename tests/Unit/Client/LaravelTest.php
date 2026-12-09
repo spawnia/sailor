@@ -3,6 +3,8 @@
 namespace Spawnia\Sailor\Tests\Unit\Client;
 
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\NoSeekStream;
+use GuzzleHttp\Psr7\Utils;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Request;
@@ -81,6 +83,22 @@ final class LaravelTest extends TestCase
 
                     return $response;
                 }
+            ))
+        );
+
+        self::assertEquals((object) ['simple' => 'bar'], $client->request('{simple}')->data);
+    }
+
+    public function testReadsNonSeekableBody(): void
+    {
+        Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {"simple": "bar"}}')]);
+
+        $client = new Laravel(
+            'https://simple.bar/graphql',
+            static fn (PendingRequest $request): PendingRequest => $request->withMiddleware(Middleware::mapResponse(
+                static fn (ResponseInterface $response): ResponseInterface => $response->withBody(
+                    new NoSeekStream(Utils::streamFor((string) $response->getBody()))
+                )
             ))
         );
 
