@@ -3,8 +3,8 @@
 namespace Spawnia\Sailor\Tests\Unit\Client;
 
 use GuzzleHttp\Middleware;
-use GuzzleHttp\Psr7\Response as Psr7Response;
 use GuzzleHttp\Psr7\NoSeekStream;
+use GuzzleHttp\Psr7\Response as Psr7Response;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\PendingRequest;
