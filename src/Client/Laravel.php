@@ -7,14 +7,15 @@ use Illuminate\Support\Facades\Http;
 use Spawnia\Sailor\Client;
 use Spawnia\Sailor\Response;
 
+/** @phpstan-type Configure callable(PendingRequest): PendingRequest */
 class Laravel implements Client
 {
     protected string $uri;
 
-    /** @var (callable(PendingRequest): PendingRequest)|null */
+    /** @var Configure|null */
     protected $configure;
 
-    /** @param  (callable(PendingRequest): PendingRequest)|null  $configure  Adds headers, timeouts or authentication to each request */
+    /** @param Configure|null $configure Adds headers, timeouts or authentication to each request */
     public function __construct(string $uri, ?callable $configure = null)
     {
         $this->uri = $uri;
