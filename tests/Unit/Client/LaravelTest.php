@@ -136,6 +136,7 @@ final class LaravelTest extends TestCase
         Http::preventStrayRequests();
 
         $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Attempted request to [https://simple.bar/graphql] without a matching fake.');
         (new Laravel('https://simple.bar/graphql'))->request('{simple}');
     }
 }
