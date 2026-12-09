@@ -27,24 +27,12 @@ Install Sailor through composer by running:
 composer require spawnia/sailor
 ```
 
-If you want to use the built-in default Client (see [Client implementations](#client-implementations)):
+The [built-in clients](#client-implementations) need these packages:
 
-```shell
-composer require guzzlehttp/guzzle
-```
-
-If you want to use the PSR-18 Client and don't have
-PSR-17 Request and Stream factory implementations (see [Client implementations](#client-implementations)):
-
-```shell
-composer require nyholm/psr7
-```
-
-If you want to use the ReactPHP Client for non-blocking requests (see [Client implementations](#client-implementations)):
-
-```shell
-composer require react/http react/async
-```
+- `Guzzle`, the default: `composer require guzzlehttp/guzzle`
+- `Psr18`, if you lack PSR-17 Request and Stream factory implementations: `composer require nyholm/psr7`
+- `Laravel`: `composer require illuminate/http`
+- `ReactPhp`, for non-blocking requests: `composer require react/http react/async`
 
 ## Configuration
 
@@ -87,9 +75,10 @@ environment variables (run `composer require vlucas/phpdotenv` if you do not hav
 
 ### Client implementations
 
-Sailor provides a few built-in clients:
+Sailor provides those built-in clients:
 - `Spawnia\Sailor\Client\Guzzle`: Default HTTP client
 - `Spawnia\Sailor\Client\Psr18`: PSR-18 HTTP client
+- `Spawnia\Sailor\Client\Laravel`: Laravel HTTP client, works with `Http::fake()`
 - `Spawnia\Sailor\Client\ReactPhp`: Non-blocking client for ReactPHP event loops
 - `Spawnia\Sailor\Client\Log`: Used for testing
 

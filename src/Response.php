@@ -37,9 +37,13 @@ class Response
             throw UnexpectedResponse::statusCode($response);
         }
 
-        return self::fromJson(
-            $response->getBody()->getContents()
-        );
+        $body = $response->getBody();
+        // Middleware or listeners may have read the body already
+        if ($body->isSeekable()) {
+            $body->rewind();
+        }
+
+        return self::fromJson($body->getContents());
     }
 
     public static function fromExecutionResult(ExecutionResult $executionResult): self

@@ -84,6 +84,7 @@ final class ReactPhpTest extends TestCase
     {
         $stream = \Mockery::mock(StreamInterface::class);
         $stream->shouldReceive('getContents')->andReturn($body);
+        $stream->shouldReceive('isSeekable')->andReturn(false);
         $stream->shouldReceive('__toString')->andReturn($body);
 
         $response = \Mockery::mock(ResponseInterface::class);
