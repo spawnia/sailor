@@ -27,7 +27,7 @@ Install Sailor through composer by running:
 composer require spawnia/sailor
 ```
 
-Each [built-in client](#client-implementations) needs its own packages:
+The [built-in clients](#client-implementations) need these packages:
 
 - `Guzzle`, the default: `composer require guzzlehttp/guzzle`
 - `Psr18`, if you lack PSR-17 Request and Stream factory implementations: `composer require nyholm/psr7`
