@@ -9,7 +9,7 @@ help: ## Displays this list of targets with descriptions
 setup: vendor ## Set up the project
 
 .PHONY: fix
-fix: vendor
+fix: vendor ## Auto-fix code style with php-cs-fixer
 	vendor/bin/php-cs-fixer fix
 
 .PHONY: stan
