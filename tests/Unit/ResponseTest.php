@@ -2,8 +2,8 @@
 
 namespace Spawnia\Sailor\Tests\Unit;
 
-use PHPUnit\Framework\MockObject\MockObject;
 use GuzzleHttp\Psr7\Response as Psr7Response;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 use Spawnia\Sailor\Error\InvalidDataException;
