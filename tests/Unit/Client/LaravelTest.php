@@ -2,6 +2,7 @@
 
 namespace Spawnia\Sailor\Tests\Unit\Client;
 
+use GuzzleHttp\Middleware;
 use Illuminate\Http\Client\Factory;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Request;
@@ -74,13 +75,13 @@ final class LaravelTest extends TestCase
 
         $client = new Laravel(
             'https://simple.bar/graphql',
-            static fn (PendingRequest $request): PendingRequest => $request->withResponseMiddleware(
+            static fn (PendingRequest $request): PendingRequest => $request->withMiddleware(Middleware::mapResponse(
                 static function (ResponseInterface $response): ResponseInterface {
                     (string) $response->getBody();
 
                     return $response;
                 }
-            )
+            ))
         );
 
         self::assertEquals((object) ['simple' => 'bar'], $client->request('{simple}')->data);
