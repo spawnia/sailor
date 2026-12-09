@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.1.0](https://github.com/spawnia/sailor/compare/v2.0.0...v2.1.0) (2026-12-09)
+
+### Features
+
+* add Laravel HTTP client ([#156](https://github.com/spawnia/sailor/issues/156)) ([5f66982](https://github.com/spawnia/sailor/commit/5f66982e0fda8000d721d04dfce17efcaa6f2fc3))
+
 ## [2.0.0](https://github.com/spawnia/sailor/compare/v1.5.0...v2.0.0) (2026-11-30)
 
 ### ⚠ BREAKING CHANGES
