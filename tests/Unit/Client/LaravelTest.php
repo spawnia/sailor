@@ -33,7 +33,7 @@ final class LaravelTest extends TestCase
         parent::tearDown();
     }
 
-    public function testRequest(): void
+    public function testPostsQueryAndVariablesAsJson(): void
     {
         $uri = 'https://simple.bar/graphql';
         Http::fake([$uri => Factory::response(/* @lang JSON */ '{"data": {"simple": "bar"}}')]);
@@ -60,7 +60,7 @@ final class LaravelTest extends TestCase
         Http::assertSent(static fn (Request $request): bool => $request->body() === /* @lang JSON */ '{"query":"{simple}"}');
     }
 
-    public function testConfigure(): void
+    public function testAppliesConfigureCallable(): void
     {
         Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {}}')]);
 
@@ -131,7 +131,7 @@ final class LaravelTest extends TestCase
         (new Laravel('https://simple.bar/graphql'))->request('{simple}');
     }
 
-    public function testPreventStrayRequests(): void
+    public function testThrowsOnUnfakedRequest(): void
     {
         Http::preventStrayRequests();
 
