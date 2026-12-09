@@ -3,6 +3,7 @@
 namespace Spawnia\Sailor\Tests\Unit\Client;
 
 use GuzzleHttp\Middleware;
+use GuzzleHttp\Psr7\Response as Psr7Response;
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Http\Client\Factory;
@@ -79,7 +80,7 @@ final class LaravelTest extends TestCase
             'https://simple.bar/graphql',
             static fn (PendingRequest $request): PendingRequest => $request->withMiddleware(Middleware::mapResponse(
                 static function (ResponseInterface $response): ResponseInterface {
-                    (string) $response->getBody();
+                    $response->getBody()->getContents();
 
                     return $response;
                 }
@@ -96,8 +97,10 @@ final class LaravelTest extends TestCase
         $client = new Laravel(
             'https://simple.bar/graphql',
             static fn (PendingRequest $request): PendingRequest => $request->withMiddleware(Middleware::mapResponse(
-                static fn (ResponseInterface $response): ResponseInterface => $response->withBody(
-                    new NoSeekStream(Utils::streamFor((string) $response->getBody()))
+                static fn (ResponseInterface $response): ResponseInterface => new Psr7Response(
+                    $response->getStatusCode(),
+                    $response->getHeaders(),
+                    new NoSeekStream(Utils::streamFor($response->getBody()->getContents()))
                 )
             ))
         );
