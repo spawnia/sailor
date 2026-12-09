@@ -105,6 +105,20 @@ final class LaravelTest extends TestCase
         self::assertEquals((object) ['simple' => 'bar'], $client->request('{simple}')->data);
     }
 
+    public function testSendsJsonAlthoughConfiguredAsForm(): void
+    {
+        Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {"simple": "bar"}}')]);
+
+        $client = new Laravel(
+            'https://simple.bar/graphql',
+            static fn (PendingRequest $request): PendingRequest => $request->asForm()
+        );
+        $client->request('{simple}');
+
+        Http::assertSent(static fn (Request $request): bool => $request->isJson()
+            && $request->data() === ['query' => '{simple}']);
+    }
+
     public function testPreventStrayRequests(): void
     {
         Http::preventStrayRequests();
