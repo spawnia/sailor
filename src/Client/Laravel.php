@@ -34,13 +34,8 @@ class Laravel implements Client
             $request = ($this->configure)($request);
         }
 
-        $response = $request->asJson()->post($this->uri, $json)->toPsrResponse();
-        $body = $response->getBody();
-        // Laravel hooks such as response middleware may have read the body already
-        if ($body->isSeekable()) {
-            $body->rewind();
-        }
-
-        return Response::fromResponseInterface($response);
+        return Response::fromResponseInterface(
+            $request->asJson()->post($this->uri, $json)->toPsrResponse()
+        );
     }
 }

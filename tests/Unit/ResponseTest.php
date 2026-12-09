@@ -3,6 +3,7 @@
 namespace Spawnia\Sailor\Tests\Unit;
 
 use PHPUnit\Framework\MockObject\MockObject;
+use GuzzleHttp\Psr7\Response as Psr7Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 use Spawnia\Sailor\Error\InvalidDataException;
@@ -24,6 +25,16 @@ final class ResponseTest extends TestCase
             ->willReturn($stream);
         $httpResponse->method('getStatusCode')
             ->willReturn(200);
+
+        $response = Response::fromResponseInterface($httpResponse);
+
+        self::assertResponseIsFooBar($response);
+    }
+
+    public function testFromResponseInterfaceReadsConsumedSeekableBody(): void
+    {
+        $httpResponse = new Psr7Response(200, [], /* @lang JSON */ '{"data": {"foo": "bar"}}');
+        $httpResponse->getBody()->getContents();
 
         $response = Response::fromResponseInterface($httpResponse);
 
