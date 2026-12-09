@@ -7,10 +7,11 @@ use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Http;
+use Psr\Http\Message\ResponseInterface;
 use Spawnia\Sailor\Client\Laravel;
 use Spawnia\Sailor\Tests\TestCase;
 
-/** @requires class Illuminate\Http\Client\Factory */
+/** @requires function Illuminate\Http\Client\Factory::fake */
 final class LaravelTest extends TestCase
 {
     protected function setUp(): void
@@ -39,6 +40,7 @@ final class LaravelTest extends TestCase
 
         Http::assertSent(static function (Request $request) use ($uri): bool {
             return $request->method() === 'POST'
+                && $request->hasHeader('Accept', 'application/json')
                 && $request->url() === $uri
                 && $request->body() === /* @lang JSON */ '{"query":"query ($a: Int) {simple}","variables":{"a":1}}';
         });
@@ -64,6 +66,24 @@ final class LaravelTest extends TestCase
         $client->request('{simple}');
 
         Http::assertSent(static fn (Request $request): bool => $request->header('Authorization') === ['Bearer secret']);
+    }
+
+    public function testReadsBodyConsumedByMiddleware(): void
+    {
+        Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {"simple": "bar"}}')]);
+
+        $client = new Laravel(
+            'https://simple.bar/graphql',
+            static fn (PendingRequest $request): PendingRequest => $request->withResponseMiddleware(
+                static function (ResponseInterface $response): ResponseInterface {
+                    (string) $response->getBody();
+
+                    return $response;
+                }
+            )
+        );
+
+        self::assertEquals((object) ['simple' => 'bar'], $client->request('{simple}')->data);
     }
 
     public function testPreventStrayRequests(): void

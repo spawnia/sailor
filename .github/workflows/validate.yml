@@ -57,6 +57,9 @@ jobs:
       - if: ${{ matrix.php-version < '8.1' }}
         run: composer remove --dev --no-update illuminate/http react/async react/http
 
+      - if: ${{ matrix.php-version < '8.1' }}
+        run: rm src/Client/Laravel.php tests/Unit/Client/LaravelTest.php
+
       - uses: ramsey/composer-install@v3
         with:
           dependency-versions: "${{ matrix.dependencies }}"
