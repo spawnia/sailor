@@ -30,6 +30,7 @@
     "ergebnis/composer-normalize": "^2.13",
     "friendsofphp/php-cs-fixer": "~3.63.0",
     "guzzlehttp/guzzle": "^7",
+    "illuminate/http": "^10 || ^11 || ^12 || ^13",
     "jangregor/phpstan-prophecy": "^1 || ^2",
     "mll-lab/php-cs-fixer-config": "^5",
     "mockery/mockery": "^1.4",
@@ -54,6 +55,7 @@
   "suggest": {
     "bensampo/laravel-enum": "Use with BenSampoEnumTypeConfig",
     "guzzlehttp/guzzle": "Enables using the built-in default Client",
+    "illuminate/http": "Required for the Laravel client",
     "mockery/mockery": "Used in Operation::mock()",
     "nesbot/carbon": "Use with CarbonTypeConfig",
     "react/async": "Required for the ReactPhp client",

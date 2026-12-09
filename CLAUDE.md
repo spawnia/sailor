@@ -37,7 +37,7 @@ vendor/bin/phpunit --filter testMethodName
 - `Operation` — base for all generated operation classes
 - `ObjectLike` — base for generated types/inputs, uses `__get`/`__set` with property validation
 - `Result` — typed operation result wrapper
-- `Client` — interface for HTTP clients (implementations: `Guzzle`, `Psr18`, `Log`)
+- `Client` — interface for HTTP clients (implementations: `Guzzle`, `Psr18`, `Laravel`, `ReactPhp`, `Log`)
 
 ## Examples as Golden-File Tests
 

@@ -1,0 +1,76 @@
+<?php declare(strict_types=1);
+
+namespace Spawnia\Sailor\Tests\Unit\Client;
+
+use Illuminate\Http\Client\Factory;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Request;
+use Illuminate\Support\Facades\Facade;
+use Illuminate\Support\Facades\Http;
+use Spawnia\Sailor\Client\Laravel;
+use Spawnia\Sailor\Tests\TestCase;
+
+/** @requires class Illuminate\Http\Client\Factory */
+final class LaravelTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Http::swap(new Factory());
+    }
+
+    protected function tearDown(): void
+    {
+        Facade::clearResolvedInstances();
+
+        parent::tearDown();
+    }
+
+    public function testRequest(): void
+    {
+        $uri = 'https://simple.bar/graphql';
+        Http::fake([$uri => Factory::response(/* @lang JSON */ '{"data": {"simple": "bar"}}')]);
+
+        $client = new Laravel($uri);
+        $response = $client->request(/* @lang GraphQL */ 'query ($a: Int) {simple}', (object) ['a' => 1]);
+
+        self::assertEquals((object) ['simple' => 'bar'], $response->data);
+
+        Http::assertSent(static function (Request $request) use ($uri): bool {
+            return $request->method() === 'POST'
+                && $request->url() === $uri
+                && $request->body() === /* @lang JSON */ '{"query":"query ($a: Int) {simple}","variables":{"a":1}}';
+        });
+    }
+
+    public function testOmitsVariablesWhenNull(): void
+    {
+        Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {}}')]);
+
+        (new Laravel('https://simple.bar/graphql'))->request('{simple}');
+
+        Http::assertSent(static fn (Request $request): bool => $request->body() === /* @lang JSON */ '{"query":"{simple}"}');
+    }
+
+    public function testConfigure(): void
+    {
+        Http::fake(['*' => Factory::response(/* @lang JSON */ '{"data": {}}')]);
+
+        $client = new Laravel(
+            'https://simple.bar/graphql',
+            static fn (PendingRequest $request): PendingRequest => $request->withToken('secret')
+        );
+        $client->request('{simple}');
+
+        Http::assertSent(static fn (Request $request): bool => $request->header('Authorization') === ['Bearer secret']);
+    }
+
+    public function testPreventStrayRequests(): void
+    {
+        Http::preventStrayRequests();
+
+        $this->expectException(\RuntimeException::class);
+        (new Laravel('https://simple.bar/graphql'))->request('{simple}');
+    }
+}
