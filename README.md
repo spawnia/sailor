@@ -27,31 +27,12 @@ Install Sailor through composer by running:
 composer require spawnia/sailor
 ```
 
-If you want to use the built-in default Client (see [Client implementations](#client-implementations)):
+Each [built-in client](#client-implementations) needs its own packages:
 
-```shell
-composer require guzzlehttp/guzzle
-```
-
-If you want to use the PSR-18 Client and don't have
-PSR-17 Request and Stream factory implementations (see [Client implementations](#client-implementations)):
-
-```shell
-composer require nyholm/psr7
-```
-
-If you want to use the Laravel Client, which sends requests through Laravel's HTTP client
-(see [Client implementations](#client-implementations)):
-
-```shell
-composer require illuminate/http
-```
-
-If you want to use the ReactPHP Client for non-blocking requests (see [Client implementations](#client-implementations)):
-
-```shell
-composer require react/http react/async
-```
+- `Guzzle`, the default: `composer require guzzlehttp/guzzle`
+- `Psr18`, if you lack PSR-17 Request and Stream factory implementations: `composer require nyholm/psr7`
+- `Laravel`: `composer require illuminate/http`
+- `ReactPhp`, for non-blocking requests: `composer require react/http react/async`
 
 ## Configuration
 
@@ -94,28 +75,12 @@ environment variables (run `composer require vlucas/phpdotenv` if you do not hav
 
 ### Client implementations
 
-Sailor provides a few built-in clients:
+Sailor provides those built-in clients:
 - `Spawnia\Sailor\Client\Guzzle`: Default HTTP client
 - `Spawnia\Sailor\Client\Psr18`: PSR-18 HTTP client
-- `Spawnia\Sailor\Client\Laravel`: Sends requests through Laravel's HTTP client, so `Http::fake()` and `Http::preventStrayRequests()` apply
+- `Spawnia\Sailor\Client\Laravel`: Laravel HTTP client, works with `Http::fake()`
 - `Spawnia\Sailor\Client\ReactPhp`: Non-blocking client for ReactPHP event loops
 - `Spawnia\Sailor\Client\Log`: Used for testing
-
-The Laravel client takes the URI and optionally a callable that configures each `PendingRequest`:
-
-```php
-use Illuminate\Http\Client\PendingRequest;
-use Spawnia\Sailor\Client\Laravel;
-
-new Laravel(
-    'https://example.com/graphql',
-    fn (PendingRequest $request): PendingRequest => $request
-        ->withToken(config('services.example.token'))
-        ->timeout(10),
-);
-```
-
-In tests, fake the response with `Http::fake()` as usual.
 
 You can bring your own by implementing the interface `Spawnia\Sailor\Client`.
 
