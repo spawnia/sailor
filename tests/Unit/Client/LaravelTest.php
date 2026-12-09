@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Facade;
 use Illuminate\Support\Facades\Http;
 use Psr\Http\Message\ResponseInterface;
 use Spawnia\Sailor\Client\Laravel;
+use Spawnia\Sailor\Error\UnexpectedResponse;
 use Spawnia\Sailor\Tests\TestCase;
 
 /** @requires function Illuminate\Http\Client\Factory::fake */
@@ -120,6 +121,14 @@ final class LaravelTest extends TestCase
 
         Http::assertSent(static fn (Request $request): bool => $request->isJson()
             && $request->data() === ['query' => '{simple}']);
+    }
+
+    public function testThrowsOnUnexpectedStatusCode(): void
+    {
+        Http::fake(['*' => Factory::response('', 500)]);
+
+        $this->expectException(UnexpectedResponse::class);
+        (new Laravel('https://simple.bar/graphql'))->request('{simple}');
     }
 
     public function testPreventStrayRequests(): void
